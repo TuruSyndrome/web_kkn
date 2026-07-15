@@ -1,0 +1,30 @@
+.toggleBtn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-sm);
+}
+
+.toggleBtn:hover {
+  background: var(--bg-card);
+  border-color: var(--brand-primary);
+  transform: scale(1.05);
+}
+
+.iconMoon {
+  color: var(--brand-secondary);
+  font-size: 1.1rem;
+}
+
+.iconSun {
+  color: var(--brand-accent-gold);
+  font-size: 1.1rem;
+}

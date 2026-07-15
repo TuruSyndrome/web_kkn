@@ -1,0 +1,102 @@
+.pageWrapper {
+  padding-block: var(--space-2xl) var(--space-3xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.headerSection {
+  text-align: center;
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+.iconWrapper {
+  font-size: 2.5rem;
+  color: var(--brand-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.title {
+  color: var(--text-primary);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Univ Section */
+.univSection {
+  position: relative;
+}
+
+.univCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.univIcon {
+  font-size: 3rem;
+  color: var(--brand-accent-gold);
+  flex-shrink: 0;
+}
+
+.univText h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.univText p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Chart / Tree Section */
+.chartSection {
+  padding-block-start: var(--space-lg);
+}
+
+.sectionTitle {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+  letter-spacing: -0.01em;
+}
+
+/* Carousel Section */
+.carouselSection {
+  margin-top: var(--space-3xl);
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--space-3xl);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 600px) {
+  .univCard {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--space-lg);
+  }
+}
