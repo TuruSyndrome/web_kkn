@@ -168,7 +168,7 @@ export const teamMembers: TeamMember[] = [
     role: "Anggota Peralatan & Logistik",
     division: "Peralatan & Logistik",
     university: "Universitas Buana Perjuangan Karawang",
-    avatar: "/images/Foto_Anggota/abc.png",
+    avatar: "/images/Foto_Anggota/Sephia Putri M.png",
     quote: "Bekerja di balik layar untuk memastikan seluruh sarana dan prasarana siap pakai.",
     instagram: "https://instagram.com"
   },
