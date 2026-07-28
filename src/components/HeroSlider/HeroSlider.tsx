@@ -3,23 +3,27 @@
 import Image from "next/image";
 import styles from "./HeroSlider.module.css";
 
-const row1Gallery = [
-  { src: "/images/galeri/penerimaan_kkn.jpg", title: "Penerimaan KKN di Balai Desa" },
-  { src: "/images/galeri/pendidikan_sd.jpg", title: "Edukasi Eco-Learning di SD" },
-  { src: "/images/galeri/umkm_pepes.jpg", title: "Pendampingan UMKM Pepes Walahar" },
-  { src: "/images/grup_kkn.png", title: "Foto Bersama KKN Desa Walahar" },
+const row1WebP = [
+  { src: "/images/galeri/PERESMIAN_OLEH_KADES_WALAHAR.webp", title: "Peresmian KKN di Balai Desa Walahar" },
+  { src: "/images/galeri/SEKOLAH_DASAR.webp", title: "Edukasi Interaktif Siswa SD Walahar" },
+  { src: "/images/galeri/POSYANDU.webp", title: "Pelayanan Kesehatan Posyandu Warga" },
+  { src: "/images/galeri/ECOENZYM.webp", title: "Pelatihan Pembuatan Eco-Enzyme Organik" },
+  { src: "/images/galeri/JUMAT_BERSIH.webp", title: "Aksi Gotong Royong Jumat Bersih" },
+  { src: "/images/galeri/OBSERVASI_PEMANFAATAN_ECDNGDONDOK.webp", title: "Observasi Potensi UMKM Lokal Desa" },
 ];
 
-const row2Gallery = [
-  { src: "/images/galeri/lilin_aromaterapi.jpg", title: "Workshop Lilin Aromaterapi" },
-  { src: "/images/galeri/bersih_bendungan.jpg", title: "Aksi Bersih Bendungan Walahar" },
-  { src: "/images/galeri/bank_sampah_digital.jpg", title: "Bank Sampah Digital Walahar" },
-  { src: "/images/group-members.jpg", title: "Tim Pengabdian UBP Karawang" },
+const row2WebP = [
+  { src: "/images/galeri/SENAM_PAGI.webp", title: "Kegiatan Senam Sehat Bersama Warga" },
+  { src: "/images/galeri/SOSIALISASI_3R.webp", title: "Sosialisasi Pemilahan Sampah 3R" },
+  { src: "/images/galeri/POSYANDU2.webp", title: "Pemeriksaan Kesehatan Ibu & Balita" },
+  { src: "/images/galeri/SEKOLAH_DASAR1.webp", title: "Edukasi Gaya Hidup Berkelanjutan di SD" },
+  { src: "/images/galeri/MINGGU_BERSIH.webp", title: "Kerja Bakti Minggu Bersih Lingkungan" },
+  { src: "/images/galeri/jumart_berkah.webp", title: "Program Peduli Sosial Jumat Berkah" },
 ];
 
 export default function HeroSlider() {
-  const row1Duplicated = [...row1Gallery, ...row1Gallery, ...row1Gallery];
-  const row2Duplicated = [...row2Gallery, ...row2Gallery, ...row2Gallery];
+  const row1Duplicated = [...row1WebP, ...row1WebP];
+  const row2Duplicated = [...row2WebP, ...row2WebP];
 
   return (
     <div className={styles.sliderDeck}>
@@ -27,12 +31,12 @@ export default function HeroSlider() {
       <div className={styles.marqueeRow}>
         <div className={styles.marqueeTrackLeft}>
           {row1Duplicated.map((item, index) => (
-            <div key={`gal1-${index}`} className={styles.slideCard}>
+            <div key={`webp1-${index}`} className={styles.slideCard}>
               <Image
                 src={item.src}
                 alt={item.title}
                 fill
-                sizes="(max-width: 768px) 200px, 300px"
+                sizes="(max-width: 768px) 220px, 320px"
                 className={styles.cardImage}
               />
               <div className={styles.cardOverlay}>
@@ -47,12 +51,12 @@ export default function HeroSlider() {
       <div className={styles.marqueeRow}>
         <div className={styles.marqueeTrackRight}>
           {row2Duplicated.map((item, index) => (
-            <div key={`gal2-${index}`} className={styles.slideCard}>
+            <div key={`webp2-${index}`} className={styles.slideCard}>
               <Image
                 src={item.src}
                 alt={item.title}
                 fill
-                sizes="(max-width: 768px) 200px, 300px"
+                sizes="(max-width: 768px) 220px, 320px"
                 className={styles.cardImage}
               />
               <div className={styles.cardOverlay}>
