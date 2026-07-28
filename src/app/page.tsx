@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FaArrowRight, FaTasks, FaUsers, FaRegNewspaper } from "react-icons/fa";
+import { FaArrowRight, FaTasks, FaUsers, FaRegNewspaper, FaMapMarkerAlt, FaGraduationCap, FaHandsHelping, FaCheckCircle } from "react-icons/fa";
 import { teamMembers } from "@/data/team";
 import { workPrograms } from "@/data/programs";
 import { getAllPosts } from "@/utils/markdown";
@@ -15,56 +15,100 @@ export default function Home() {
 
   return (
     <div className={styles.homeWrapper}>
-      {/* Hero Section Redesign (Matching Screenshot + Continuous Image Slider) */}
+      {/* Hero Section (Revisi: KKN Focused, Clean Black & White Theme) */}
       <section className={styles.heroSection}>
-        <div className={`${styles.heroGridContainer} container`}>
+        <div className={`${styles.heroHeaderContainer} container`}>
           
-          {/* Left Column: UI MINDSET / designer */}
-          <div className={styles.heroColLeft}>
-            <span className="text-accent-blue">UI MINDSET</span>
-            <h1 className={styles.heroTitleLeft}>designer</h1>
-            <p className={styles.heroSubtitle}>
-              Membuat tampilan web yang clean, modern, dan mudah digunakan.
-            </p>
+          {/* Top Pill Badge */}
+          <div className={styles.heroBadge}>
+            <span className={styles.badgeDot} />
+            <span>PENGABDIAN MASYARAKAT KKN 2026</span>
+            <span className={styles.badgeDivider}>•</span>
+            <span className={styles.badgeSub}>DESA WALAHAR, KARAWANG</span>
           </div>
 
-          {/* Center Column: Continuous Auto-Scrolling Slider (Requirement 1) */}
-          <div className={styles.heroColCenter}>
-            <HeroSlider />
-          </div>
+          {/* Main Headline */}
+          <h1 className={styles.heroMainTitle}>
+            Mengabdi dengan Sinergi, <br />
+            <span className={styles.heroTitleSub}>Bermitra Membangun Desa.</span>
+          </h1>
 
-          {/* Right Column: LOGIC MINDSET / <coder> & code preview */}
-          <div className={styles.heroColRight}>
-            <span className="text-accent-blue">LOGIC MINDSET</span>
-            <h1 className={styles.heroTitleRight}>&lt;coder&gt;</h1>
-            <p className={styles.heroSubtitle}>
-              Membangun website dan custom program yang cepat, rapi, dan efisien.
-            </p>
-            
-            {/* Code Snippet Box directly matching screenshot aesthetics */}
-            <div className={styles.codeBox}>
-              <pre>
-                <code>{`<main>
-  <section className="portfolio">
-    const skill = design + code;
-  </section>
-</main>`}</code>
-              </pre>
+          {/* Subheadline Description */}
+          <p className={styles.heroDescription}>
+            Platform resmi informasi dan transparansi kegiatan Kuliah Kerja Nyata (KKN) mahasiswa Universitas Buana Perjuangan Karawang di Desa Walahar. Kami hadir membawa inovasi pendidikan, digitalisasi UMKM, kesehatan warga, dan kelestarian lingkungan.
+          </p>
+
+          {/* Call to Action Buttons */}
+          <div className={styles.heroActions}>
+            <Link href="/program" className="btn btn-primary">
+              Lihat Program Kerja <FaTasks />
+            </Link>
+            <Link href="/profil" className="btn btn-outline">
+              Profil 24 Mahasiswa KKN <FaArrowRight />
+            </Link>
+          </div>
+        </div>
+
+        {/* Continuous Auto-Scrolling Photo Deck (Requirement 1 - Continuous Image Slider) */}
+        <div className={styles.heroSliderSection}>
+          <HeroSlider />
+        </div>
+
+        {/* Key Information Highlight Bar */}
+        <div className={`${styles.heroHighlightsContainer} container`}>
+          <div className={styles.highlightItem}>
+            <FaMapMarkerAlt className={styles.highlightIcon} />
+            <div className={styles.highlightInfo}>
+              <span className={styles.highlightTitle}>Desa Walahar</span>
+              <span className={styles.highlightSub}>Kec. Klari, Kab. Karawang</span>
             </div>
           </div>
 
+          <div className={styles.highlightDivider} />
+
+          <div className={styles.highlightItem}>
+            <FaGraduationCap className={styles.highlightIcon} />
+            <div className={styles.highlightInfo}>
+              <span className={styles.highlightTitle}>UBP Karawang</span>
+              <span className={styles.highlightSub}>Univ. Buana Perjuangan</span>
+            </div>
+          </div>
+
+          <div className={styles.highlightDivider} />
+
+          <div className={styles.highlightItem}>
+            <FaUsers className={styles.highlightIcon} />
+            <div className={styles.highlightInfo}>
+              <span className={styles.highlightTitle}>24 Mahasiswa</span>
+              <span className={styles.highlightSub}>Lintas Fakultas & Prodi</span>
+            </div>
+          </div>
+
+          <div className={styles.highlightDivider} />
+
+          <div className={styles.highlightItem}>
+            <FaCheckCircle className={styles.highlightIcon} />
+            <div className={styles.highlightInfo}>
+              <span className={styles.highlightTitle}>9 Program Kerja</span>
+              <span className={styles.highlightSub}>Terencana & Berkelanjutan</span>
+            </div>
+          </div>
         </div>
 
-        {/* Divider Section: TRUSTED COLLABORATION (Matching Screenshot) */}
+        {/* Trusted Collaboration & Partner Support Divider */}
         <div className={`${styles.trustedSection} container`}>
           <div className={styles.trustedDividerWrapper}>
             <div className={styles.trustedDividerLine} />
-            <span className={styles.trustedLabel}>TRUSTED COLLABORATION</span>
+            <span className={styles.trustedLabel}>KOLABORASI & DUKUNGAN PENGABDIAN</span>
             <div className={styles.trustedDividerLine} />
           </div>
-          <p className={styles.trustedSubtitle}>
-            Project dan kolaborasi yang pernah saya kerjakan.
-          </p>
+          <div className={styles.partnerBadges}>
+            <span className={styles.partnerBadge}>Pemerintah Desa Walahar</span>
+            <span className={styles.partnerBadge}>UBP Karawang</span>
+            <span className={styles.partnerBadge}>LPPM UBP Karawang</span>
+            <span className={styles.partnerBadge}>Karang Taruna Walahar</span>
+            <span className={styles.partnerBadge}>Pelaku UMKM Walahar</span>
+          </div>
         </div>
       </section>
 
