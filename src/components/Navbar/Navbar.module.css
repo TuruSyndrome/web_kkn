@@ -4,11 +4,8 @@
   left: 0;
   right: 0;
   height: 70px;
-  background: var(--glass-bg);
-  border-bottom: 1px solid var(--glass-border);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  box-shadow: var(--glass-shadow);
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -22,109 +19,149 @@
   width: 100%;
 }
 
-.logoLink {
-  display: flex;
+/* Elegant black badge container for the 2 logos (Matching screenshot logo block) */
+.logoBadge {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
-  cursor: pointer;
+  gap: 10px;
+  background-color: #000000;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-.navbarLogos {
+.logoBadge:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.logosWrapper {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: 6px;
 }
 
 .logoImg {
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-gold-500);
+  border-radius: 50%;
+  object-fit: contain;
+  background-color: #ffffff;
+  padding: 1px;
 }
 
-.logoText {
-  font-size: 1.25rem;
-  font-weight: 700;
+.brandTextWrapper {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brandTitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
   letter-spacing: -0.01em;
-  color: var(--text-primary);
-  background: linear-gradient(135deg, var(--color-green-500), var(--color-blue-500));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
+.brandSubtitle {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #a1a1aa;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Desktop Navigation Links */
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: var(--space-lg);
+  gap: 1.75rem;
 }
 
 .navLink {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-secondary);
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: var(--radius-sm);
-  transition: all 0.2s ease;
-  position: relative;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
 }
 
 .navLink:hover {
-  color: var(--brand-primary);
-}
-
-.navLink::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background-color: var(--brand-primary);
-  transition: all 0.2s ease;
-  transform: translateX(-50%);
-}
-
-.navLink:hover::after {
-  width: 80%;
+  color: var(--text-primary);
 }
 
 .activeLink {
-  color: var(--brand-primary);
-  font-weight: 600;
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
-.activeLink::after {
-  width: 80%;
-}
-
-.mobileActions {
-  display: none;
+/* Header Right Section */
+.headerRight {
+  display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 1.25rem;
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.socialLink {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+
+.socialLink:hover {
+  color: var(--text-primary);
+}
+
+.socialIcon {
+  font-size: 0.95rem;
+}
+
+.socialLabel {
+  font-size: 0.85rem;
 }
 
 .hamburger {
+  display: none;
   background: none;
   border: none;
   font-size: 1.25rem;
   color: var(--text-primary);
   cursor: pointer;
-  padding: var(--space-xs);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 4px;
 }
 
 .mobileNav {
   display: none;
 }
 
+@media (max-width: 992px) {
+  .socialLabel {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
-  .desktopNav {
+  .desktopNav,
+  .socialLinks {
     display: none;
   }
 
-  .mobileActions {
+  .hamburger {
     display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .mobileNav {
@@ -136,13 +173,13 @@
     right: 0;
     background: var(--bg-card);
     border-bottom: 1px solid var(--border-color);
-    padding: var(--space-md) var(--space-lg);
-    gap: var(--space-md);
+    padding: 1rem 1.5rem;
+    gap: 1rem;
     transform: translateY(-150%);
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: var(--shadow-soft);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   }
 
   .mobileNavOpen {
@@ -152,22 +189,16 @@
   }
 
   .mobileNavLink {
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 500;
     color: var(--text-secondary);
-    padding: var(--space-xs) 0;
+    text-transform: lowercase;
+    padding: 0.5rem 0;
     border-bottom: 1px solid var(--border-color);
-    transition: color 0.2s ease;
-  }
-
-  .mobileNavLink:hover {
-    color: var(--brand-primary);
   }
 
   .mobileActiveLink {
-    color: var(--brand-primary);
-    font-weight: 600;
-    border-left: 3px solid var(--brand-primary);
-    padding-left: var(--space-xs);
+    color: var(--text-primary);
+    font-weight: 700;
   }
 }

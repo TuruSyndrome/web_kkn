@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FaArrowRight, FaMapMarkerAlt, FaUsers, FaTasks, FaRegNewspaper } from "react-icons/fa";
+import { FaArrowRight, FaTasks, FaUsers, FaRegNewspaper } from "react-icons/fa";
 import { teamMembers } from "@/data/team";
 import { workPrograms } from "@/data/programs";
 import { getAllPosts } from "@/utils/markdown";
 import BlogCard from "@/components/BlogCard/BlogCard";
 import ProgramCard from "@/components/ProgramCard/ProgramCard";
+import HeroSlider from "@/components/HeroSlider/HeroSlider";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -14,53 +15,56 @@ export default function Home() {
 
   return (
     <div className={styles.homeWrapper}>
-      {/* Hero Section */}
+      {/* Hero Section Redesign (Matching Screenshot + Continuous Image Slider) */}
       <section className={styles.heroSection}>
-        <div className={`${styles.heroContainer} container`}>
-          <div className={styles.heroContent}>
-            <div className={styles.logoBadgeWrapper}>
-              <Image
-                src="/images/logo-kkn1.png"
-                alt="Logo Resmi KKN Walahar"
-                width={90}
-                height={90}
-                className={styles.heroLogo}
-                priority
-              />
-              <Image
-                src="/images/logo_ubp.png"
-                alt="Logo Universitas Buana Perjuangan Karawang"
-                width={90}
-                height={90}
-                className={styles.heroLogoUbp}
-                priority
-              />
-            </div>
-            <h1 className={styles.heroTitle}>
-              Mengabdi dengan Sinergi di <span className="text-gradient-primary">Desa Walahar</span>
-            </h1>
+        <div className={`${styles.heroGridContainer} container`}>
+          
+          {/* Left Column: UI MINDSET / designer */}
+          <div className={styles.heroColLeft}>
+            <span className="text-accent-blue">UI MINDSET</span>
+            <h1 className={styles.heroTitleLeft}>designer</h1>
             <p className={styles.heroSubtitle}>
-              Platform informasi dan publikasi kegiatan Kuliah Kerja Nyata (KKN) mahasiswa Universitas Buana Perjuangan Karawang. Kami hadir membawa inovasi demi kemakmuran dan kesejahteraan desa.
+              Membuat tampilan web yang clean, modern, dan mudah digunakan.
             </p>
-            <div className={styles.heroCtas}>
-              <Link href="/program" className="btn btn-primary">
-                Lihat Program Kerja <FaTasks />
-              </Link>
-              <Link href="/blog" className="btn btn-outline">
-                Baca Blog <FaArrowRight />
-              </Link>
+          </div>
+
+          {/* Center Column: Continuous Auto-Scrolling Slider (Requirement 1) */}
+          <div className={styles.heroColCenter}>
+            <HeroSlider />
+          </div>
+
+          {/* Right Column: LOGIC MINDSET / <coder> & code preview */}
+          <div className={styles.heroColRight}>
+            <span className="text-accent-blue">LOGIC MINDSET</span>
+            <h1 className={styles.heroTitleRight}>&lt;coder&gt;</h1>
+            <p className={styles.heroSubtitle}>
+              Membangun website dan custom program yang cepat, rapi, dan efisien.
+            </p>
+            
+            {/* Code Snippet Box directly matching screenshot aesthetics */}
+            <div className={styles.codeBox}>
+              <pre>
+                <code>{`<main>
+  <section className="portfolio">
+    const skill = design + code;
+  </section>
+</main>`}</code>
+              </pre>
             </div>
           </div>
-          <div className={styles.heroImageWrapper}>
-            <Image
-              src="/images/grup_kkn.png"
-              alt="Foto Bersama Anggota KKN Walahar"
-              width={600}
-              height={400}
-              className={styles.heroImage}
-              priority
-            />
+
+        </div>
+
+        {/* Divider Section: TRUSTED COLLABORATION (Matching Screenshot) */}
+        <div className={`${styles.trustedSection} container`}>
+          <div className={styles.trustedDividerWrapper}>
+            <div className={styles.trustedDividerLine} />
+            <span className={styles.trustedLabel}>TRUSTED COLLABORATION</span>
+            <div className={styles.trustedDividerLine} />
           </div>
+          <p className={styles.trustedSubtitle}>
+            Project dan kolaborasi yang pernah saya kerjakan.
+          </p>
         </div>
       </section>
 
@@ -84,7 +88,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Group Members Section (Sesuai Permintaan User!) */}
+      {/* Group Members Section */}
       <section className={styles.membersSection}>
         <div className="container">
           <div className={styles.sectionHeader}>
@@ -152,7 +156,7 @@ export default function Home() {
 
           <div className={styles.viewMoreWrapper}>
             <Link href="/program" className="btn btn-primary">
-              Seluruh Program Kerja
+              Seluruh Program Kerja <FaArrowRight />
             </Link>
           </div>
         </div>
@@ -187,13 +191,13 @@ export default function Home() {
             </div>
           ) : (
             <div className={styles.emptyBlog}>
-              <p>Belum ada artikel yang diterbitkan. Hubungi administrator.</p>
+              <p>Belum ada artikel yang diterbitkan.</p>
             </div>
           )}
 
           <div className={styles.viewMoreWrapper}>
             <Link href="/blog" className="btn btn-outline">
-              Kunjungi Halaman Blog
+              Kunjungi Halaman Blog <FaArrowRight />
             </Link>
           </div>
         </div>

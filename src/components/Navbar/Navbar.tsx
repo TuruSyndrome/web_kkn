@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { FaBars, FaTimes } from "react-icons/fa";
+import { FaBars, FaTimes, FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import ThemeToggle from "../ThemeToggle/ThemeToggle";
 import styles from "./Navbar.module.css";
 
@@ -16,39 +16,43 @@ export default function Navbar() {
   const closeMenu = () => setIsOpen(false);
 
   const navLinks = [
-    { name: "Beranda", path: "/" },
-    { name: "Profil Tim", path: "/profil" },
-    { name: "Program Kerja", path: "/program" },
-    { name: "Galeri", path: "/galeri" },
-    { name: "Blog", path: "/blog" }
+    { name: "beranda", path: "/" },
+    { name: "profil", path: "/profil" },
+    { name: "program", path: "/program" },
+    { name: "galeri", path: "/galeri" },
+    { name: "blog", path: "/blog" }
   ];
 
   return (
     <header className={styles.header}>
       <div className={`${styles.navContainer} container`}>
-        <Link href="/" className={styles.logoLink} onClick={closeMenu}>
-          <div className={styles.navbarLogos}>
+        {/* Requirement 3: 2 Logos (KKN & UBP University) in top header */}
+        <Link href="/" className={styles.logoBadge} onClick={closeMenu}>
+          <div className={styles.logosWrapper}>
             <Image
               src="/images/logo-kkn1.png"
               alt="Logo KKN Walahar"
-              width={40}
-              height={40}
+              width={34}
+              height={34}
               className={styles.logoImg}
               priority
             />
             <Image
               src="/images/logo_ubp.png"
-              alt="Logo UBP Karawang"
-              width={40}
-              height={40}
+              alt="Logo Universitas Buana Perjuangan Karawang"
+              width={34}
+              height={34}
               className={styles.logoImg}
               priority
             />
           </div>
-          <span className={styles.logoText}>KKN Walahar</span>
+          <div className={styles.brandTextWrapper}>
+            <span className={styles.brandTitle}>KKN Walahar</span>
+            <span className={styles.brandSubtitle}>UBP KARAWANG</span>
+          </div>
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation Links */}
         <nav className={styles.desktopNav}>
           {navLinks.map((link) => {
             const isActive = pathname === link.path;
@@ -62,16 +66,50 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <ThemeToggle />
         </nav>
 
-        {/* Mobile Actions (ThemeToggle & Hamburger) */}
-        <div className={styles.mobileActions}>
+        {/* Right Header: Social Links (Matching Screenshot) & Theme Toggle */}
+        <div className={styles.headerRight}>
+          <div className={styles.socialLinks}>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.socialLink}
+              title="GitHub"
+            >
+              <FaGithub className={styles.socialIcon} />
+              <span className={styles.socialLabel}>GitHub</span>
+            </a>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.socialLink}
+              title="LinkedIn"
+            >
+              <FaLinkedin className={styles.socialIcon} />
+              <span className={styles.socialLabel}>LinkedIn</span>
+            </a>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.socialLink}
+              title="Instagram"
+            >
+              <FaInstagram className={styles.socialIcon} />
+              <span className={styles.socialLabel}>Instagram</span>
+            </a>
+          </div>
+
           <ThemeToggle />
+
+          {/* Mobile Hamburger Toggle */}
           <button
             className={styles.hamburger}
             onClick={toggleMenu}
-            aria-label="Toggle Navigation Menu"
+            aria-label="Toggle Menu"
             aria-expanded={isOpen}
           >
             {isOpen ? <FaTimes /> : <FaBars />}
@@ -79,7 +117,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Navigation Dropdown */}
+      {/* Mobile Menu Dropdown */}
       <nav className={`${styles.mobileNav} ${isOpen ? styles.mobileNavOpen : ""}`}>
         {navLinks.map((link) => {
           const isActive = pathname === link.path;
