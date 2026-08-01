@@ -41,6 +41,7 @@ export default function BlogPage() {
                     slug={post.slug}
                     coverImage={post.coverImage}
                     author={post.author}
+                    externalLink={post.externalLink}
                   />
                 </div>
               ))}

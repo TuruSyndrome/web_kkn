@@ -11,6 +11,7 @@ interface BlogCardProps {
   slug: string;
   coverImage?: string;
   author?: string;
+  externalLink?: string;
 }
 
 export default function BlogCard({
@@ -20,7 +21,8 @@ export default function BlogCard({
   category,
   slug,
   coverImage = "/images/grup_kkn.png",
-  author = "Tim KKN Walahar"
+  author = "Tim KKN Walahar",
+  externalLink
 }: BlogCardProps) {
   // Format date to local Indonesian style
   const formattedDate = new Date(date).toLocaleDateString("id-ID", {
@@ -28,6 +30,9 @@ export default function BlogCard({
     month: "long",
     year: "numeric"
   });
+
+  const href = externalLink || `/blog/${slug}`;
+  const targetProps = externalLink ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
   return (
     <article className={`${styles.card} glass-card`}>
@@ -57,11 +62,11 @@ export default function BlogCard({
         </div>
 
         <h3 className={styles.title}>
-          <Link href={`/blog/${slug}`}>{title}</Link>
+          <Link href={href} {...targetProps}>{title}</Link>
         </h3>
         <p className={styles.excerpt}>{excerpt}</p>
 
-        <Link href={`/blog/${slug}`} className={styles.readMoreLink}>
+        <Link href={href} className={styles.readMoreLink} {...targetProps}>
           Baca Selengkapnya <FaArrowRight className={styles.arrowIcon} />
         </Link>
       </div>

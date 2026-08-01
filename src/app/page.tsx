@@ -229,6 +229,7 @@ export default function Home() {
                     slug={post.slug}
                     coverImage={post.coverImage}
                     author={post.author}
+                    externalLink={post.externalLink}
                   />
                 </div>
               ))}

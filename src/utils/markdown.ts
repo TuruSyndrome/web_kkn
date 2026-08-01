@@ -14,6 +14,7 @@ export interface Post {
   author: string;
   content: string;
   coverImage?: string;
+  externalLink?: string;
 }
 
 export function getAllPosts(): Post[] {
@@ -38,6 +39,7 @@ export function getAllPosts(): Post[] {
         category: data.category || 'General',
         author: data.author || 'Tim KKN Walahar',
         coverImage: data.coverImage || '/images/grup_kkn.png',
+        externalLink: data.externalLink || undefined,
         content,
       };
     });
@@ -66,6 +68,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
     category: data.category || 'General',
     author: data.author || 'Tim KKN Walahar',
     coverImage: data.coverImage || '/images/grup_kkn.png',
+    externalLink: data.externalLink || undefined,
     content: contentHtml,
   };
 }
